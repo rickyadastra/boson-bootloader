@@ -5,7 +5,7 @@ import elf;
 
 const usz MAX_MEMORY_ENTRIES = 0x1000 / MemoryEntry::size;						// 128 entries
 const WString KERNEL_FILENAME = (WString)$$wstr16("\\EFI\\BOOT\\muon.sys");
-const usz KERNEL_STACK_SIZE = 4;
+const usz KERNEL_STACK_SIZE = 8;												// 32 KB
 const uptr KERNEL_STACK_BASE = 0xffffffff40000000;
 
 fn EfiStatus efi_main(EfiHandle handle, SystemTable* table) @export("efi_main") {
