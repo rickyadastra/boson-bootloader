@@ -1,6 +1,6 @@
 C3C 			:= c3c
 C3C_FLAGS 		:= --trust=full --warn-builtin=no
-C3C_MIN_VER 	:= 0.8.4
+C3C_MIN_VER 	:= 0.8.6
 C3C_VERSION 	:= $(shell $(C3C) --version | awk '/C3 Compiler Version/ {print $$4}')
 
 BOOTLOADER_NAME := boson.efi

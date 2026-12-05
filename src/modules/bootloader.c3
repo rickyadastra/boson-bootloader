@@ -5,13 +5,10 @@ import boson @public;
 import elf;
 import lang;
 
-fn void log_and_panic(String reason, String file = "", String func = "", int line = 0) {
+fn void panic(String reason, String file = "", String func = "", int line = 0, String fmt = "", any[] args = {}) {
 	boson::console.panic(reason, file, func, line);
 	boson::panic();
 }
-
-alias PanicFn = fn void(String message, String file, String function, int line);
-PanicFn panicfn = &log_and_panic;
 
 fn void init(SystemTable* table) {
 	boson::_table = table;
@@ -88,8 +85,8 @@ macro MemoryDescriptor*? @get_memory_map(usz #usable, usz #unusable) {
 	}
 
 	protocol::MemoryType lastType = RESERVED;
-	uptr base = -1;
-	uptr lastBase = -1;
+	uptr base = (uptr)-1;
+	uptr lastBase = (uptr)-1;
 	usz length;
 	
 	foreach (usz i, MemoryDescriptor desc : map[:(size/descSz)]) {
@@ -134,7 +131,7 @@ macro MemoryDescriptor*? @get_memory_map(usz #usable, usz #unusable) {
 		if (lastType == type && base + length == desc.physicalStart) {
 			length += desc.numberOfPages * memory::PAGE_SIZE;
 		} else {
-			if (base != -1) boson::add_memory_entry(base, 0, length, lastType);
+			if (base != (uptr)-1) boson::add_memory_entry(base, 0, length, lastType);
 
 			lastBase = base;
 			base = desc.physicalStart;

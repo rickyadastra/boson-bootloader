@@ -80,13 +80,13 @@ macro @expect(#func, #f; @body()) @builtin {
 		if (fa == #f) {
 			@body();
 		} else {
-			bootloader::log_and_panic(fa.description, $$FILE, $$FUNC, $$LINE);
+			bootloader::panic(fa.description, $$FILE, $$FUNC, $$LINE);
 		}
 	}
 }
 
 macro @throw(#f) @builtin {
-	bootloader::log_and_panic(#f.description, $$FILE, $$FUNC, $$LINE);
+	bootloader::panic(#f.description, $$FILE, $$FUNC, $$LINE);
 }
 
 // Allocation macros

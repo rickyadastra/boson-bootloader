@@ -23,7 +23,7 @@
     ],
     "build-dir": ".build",
     "output": ".build",
-    "panicfn": "boson::bootloader::panicfn",
+    "panicfn": "boson::bootloader::panic",
     "targets": {
         "boson": {
             "type": "executable",
